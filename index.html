@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081b35">
+  <meta name="description" content="Discover trusted businesses and professionals across Malawi with Malawi Connect.">
+  <title>Malawi Connect — Find your people</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topline"><span class="pulse"></span> Your local discovery platform <span class="topline-right">Made for Malawi <b>✦</b></span></div>
+  <header class="header">
+    <a class="brand" href="#" aria-label="Malawi Connect home"><span class="brand-symbol">M<span>+</span></span><span>malawi<span class="brand-muted">connect</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <nav class="nav" id="nav"><a href="#explore">Explore</a><a href="#featured">Featured</a><a href="#how">How it works</a><a href="#join">For businesses</a></nav>
+    <div class="header-cta"><button class="link-btn" id="signInBtn">Sign in</button><button class="btn btn-primary btn-small" id="listBusinessBtn">List your business <span>↗</span></button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow glow-a"></div><div class="hero-glow glow-b"></div>
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><i></i> YOUR LOCAL DISCOVERY PLATFORM</div>
+          <h1>Good people.<br><em>Great services.</em><br>All in one place.</h1>
+          <p class="hero-lead">Find reliable professionals and businesses around Malawi. From everyday fixes to big ideas, your next connection starts here.</p>
+          <form class="search-box" id="searchForm">
+            <label class="search-part"><span class="search-symbol">⌕</span><span><small>WHAT DO YOU NEED?</small><input id="searchInput" type="search" placeholder="e.g. laptop repair, photographer..." autocomplete="off"></span></label>
+            <span class="search-separator"></span>
+            <label class="search-part location-part"><span class="search-symbol">⌖</span><span><small>LOCATION</small><select id="locationSelect"><option value="All Malawi">All Malawi</option><option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option><option>Zomba</option><option>Salima</option><option>Kasungu</option></select></span></label>
+            <button class="search-submit" type="submit">Find services <b>→</b></button>
+          </form>
+          <div class="popular"><span>Popular:</span><button data-quick="Computer repair">Computer repair</button><i>·</i><button data-quick="Graphic design">Graphic design</button><i>·</i><button data-quick="Plumbing">Plumbing</button></div>
+          <div class="hero-social"><div class="avatar-stack"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=faces" alt="Community member"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=faces" alt="Community member"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop&crop=faces" alt="Community member"></div><div><strong>Local talent, one community</strong><small>Discover people ready to help</small></div></div>
+        </div>
+        <div class="hero-art reveal" id="heroArt">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-photo-card tilt-card"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000&auto=format&fit=crop&q=85" alt="Professionals collaborating"><div class="photo-overlay"></div><div class="photo-caption"><span class="live-pill"><i></i> CONNECTING LOCALLY</span><h2>Made for Malawi.<br>Ready for what's next.</h2></div></div>
+          <div class="float-card rating-float"><span class="star">★</span><div><strong>4.9/5</strong><small>Community rated</small></div></div>
+          <div class="float-card location-float"><span class="location-bubble">⌖</span><div><strong>Right around you</strong><small>Local services, closer</small></div></div>
+          <div class="orb-3d"><span></span></div>
+          <div class="mini-tag">MALAWI <b>✦</b></div>
+        </div>
+      </div>
+      <div class="hero-footer"><span>DISCOVER MORE. CONNECT BETTER.</span><a href="#explore">SCROLL TO EXPLORE <b>↓</b></a></div>
+    </section>
+
+    <section class="quick-stats">
+      <div><b>01</b><span>Discover local talent</span></div><div><b>02</b><span>Compare your options</span></div><div><b>03</b><span>Connect with confidence</span></div><p>A stronger local economy<br><strong>starts with connection.</strong></p>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="section-heading reveal"><div><div class="eyebrow dark">FIND WHAT YOU NEED</div><h2>What can we help<br>you <em>find today?</em></h2></div><p>Explore popular categories and connect with skilled people who make things happen.</p></div>
+      <div class="category-grid">
+        <button class="category-card cat-blue reveal" data-category="Technology"><span class="cat-icon">⌘</span><small>01 / TECH</small><h3>Technology</h3><p>Repairs, IT support, networking</p><b>↗</b></button>
+        <button class="category-card cat-orange reveal" data-category="Creative"><span class="cat-icon">✳</span><small>02 / CREATE</small><h3>Creative & Design</h3><p>Branding, photography, graphics</p><b>↗</b></button>
+        <button class="category-card cat-green reveal" data-category="Home"><span class="cat-icon">⌂</span><small>03 / HOME</small><h3>Home services</h3><p>Plumbing, electrical, repairs</p><b>↗</b></button>
+        <button class="category-card cat-purple reveal" data-category="Business"><span class="cat-icon">▥</span><small>04 / GROW</small><h3>Business services</h3><p>Accounting, marketing, consulting</p><b>↗</b></button>
+      </div>
+    </section>
+
+    <section class="featured-section section" id="featured">
+      <div class="section-heading reveal"><div><div class="eyebrow dark">HANDPICKED DISCOVERY</div><h2>Meet the <em>doers.</em></h2></div><a class="under-link" href="#directory">Explore all services <b>↗</b></a></div>
+      <div class="filters" id="filters"><button class="filter-chip active" data-filter="All">All services</button><button class="filter-chip" data-filter="Technology">Technology</button><button class="filter-chip" data-filter="Creative">Creative</button><button class="filter-chip" data-filter="Home">Home</button><button class="filter-chip" data-filter="Business">Business</button></div>
+      <div class="service-grid" id="serviceGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><span>⌕</span><h3>No matches just yet</h3><p>Try another keyword or choose a different location.</p><button class="btn btn-outline" id="resetSearch">Clear search</button></div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="how-inner">
+        <div class="how-copy reveal"><div class="eyebrow"><i></i> SIMPLE BY DESIGN</div><h2>Your next great<br>connection is <em>three steps away.</em></h2><p>Less searching. More doing. We make it easier to find the right people and get things moving.</p><a class="btn btn-light" href="#explore">Start exploring <span>→</span></a></div>
+        <div class="steps">
+          <article class="step reveal"><span>01</span><div><h3>Discover</h3><p>Search by service, category or location to find people who can help.</p></div><b>⌕</b></article>
+          <article class="step reveal"><span>02</span><div><h3>Connect</h3><p>Explore profiles, view portfolios and contact providers directly.</p></div><b>↗</b></article>
+          <article class="step reveal"><span>03</span><div><h3>Get it done</h3><p>Send an enquiry or request a booking. Your next step starts here.</p></div><b>✓</b></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="business-cta section" id="join">
+      <div class="cta-image"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1000&auto=format&fit=crop&q=85" alt="Small business team working together"></div>
+      <div class="cta-copy reveal"><div class="eyebrow dark">GROW WITH YOUR COMMUNITY</div><h2>Good at what you do?<br><em>Let Malawi find you.</em></h2><p>Put your business in front of people who are already looking for what you offer. Create a listing and start building your visibility.</p><button class="btn btn-primary" id="joinBtn">Add your business <span>↗</span></button><small>Free to get started · No credit card required</small></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-socials" aria-label="Contact and social media">
+      <a href="mailto:sakaflorindojr@gmail.com" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+      <a href="https://wa.me/?text=Hello%20Malawi%20Connect" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+      <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+    </nav>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close dialog">×</button>
+      <div class="modal-kicker">MALAWI CONNECT</div><h2 id="modalTitle">List your business</h2><p id="modalDescription">Tell the community what you do. This demo saves your listing in this browser.</p>
+      <form id="businessForm" class="modal-form">
+        <label>Business or professional name<input name="name" required maxlength="70" placeholder="e.g. BrightTech Solutions"></label>
+        <div class="form-row"><label>Category<select name="category" required><option value="">Choose category</option><option>Technology</option><option>Creative</option><option>Home</option><option>Business</option></select></label><label>Location<select name="location" required><option value="">Choose location</option><option>Chikwawa</option><option>Lilongwe</option><option>Blantyre</option><option>Mzuzu</option><option>Zomba</option><option>Salima</option><option>Kasungu</option><option>nsanje</option><optgroup label="Other districts"><option>Balaka</option><option>Chitipa</option><option>Dedza</option><option>Dowa</option><option>Karonga</option><option>Machinga</option><option>Mangochi</option><option>Mchinji</option><option>Mulanje</option><option>Mwanza</option><option>Nkhata Bay</option><option>Nkhota Kota</option><option>Ntcheu</option><option>Ntchisi</option><option>Phalombe</option><option>Rumphi</option><option>Thyolo</option></option><option>Nkhotakota</option><option>Chiradzulu</option><option>Likoma</option><option></option></optgroup>
+      
+        </option></select></label></div>
+        <label>Short description<textarea name="description" required maxlength="180" placeholder="Describe the services you provide..."></textarea></label>
+        <label>Contact phone<input name="phone" required inputmode="tel" placeholder="+265 ..."></label>
+        <button class="btn btn-primary full" type="submit">Create demo listing <span>→</span></button>
+        <small class="form-note">Demo only: this does not publish to a live server or verify a business.</small>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

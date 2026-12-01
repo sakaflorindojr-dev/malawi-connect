@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Malawi Connect — Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="Malawi Connect home">
+      <span class="brand-mark">M<span>+</span></span>
+      <span>malawi<span class="brand-muted">connect</span></span>
+    </a>
+    <nav class="side-nav" aria-label="Admin navigation">
+      <button class="side-link active" data-view="pending"><i class="fa-solid fa-clock"></i><span>Pending</span><b id="pendingCount">0</b></button>
+      <button class="side-link" data-view="approved"><i class="fa-solid fa-circle-check"></i><span>Approved</span></button>
+      <button class="side-link" data-view="rejected"><i class="fa-solid fa-circle-xmark"></i><span>Rejected</span></button>
+    </nav>
+    <a class="back-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> View website</a>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <div><p>Admin dashboard</p><h1 id="pageTitle">Business approvals</h1></div>
+      <div class="admin-profile"><span>MC</span><div><b>Admin</b><small>Demo account</small></div></div>
+    </header>
+
+    <section class="stats" aria-label="Listing statistics">
+      <article><span class="stat-icon amber"><i class="fa-solid fa-clock"></i></span><div><small>Pending</small><strong id="pendingStat">0</strong></div></article>
+      <article><span class="stat-icon green"><i class="fa-solid fa-circle-check"></i></span><div><small>Approved</small><strong id="approvedStat">0</strong></div></article>
+      <article><span class="stat-icon red"><i class="fa-solid fa-circle-xmark"></i></span><div><small>Rejected</small><strong id="rejectedStat">0</strong></div></article>
+      <article><span class="stat-icon blue"><i class="fa-solid fa-building"></i></span><div><small>All listings</small><strong id="totalStat">0</strong></div></article>
+    </section>
+
+    <section class="listing-panel">
+      <div class="panel-head">
+        <div><h2 id="panelTitle">Pending applications</h2><p id="panelDescription">Review and approve new business registrations.</p></div>
+        <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="adminSearch" type="search" placeholder="Search businesses"></label>
+      </div>
+      <div class="listing-table">
+        <div class="table-head"><span>Business</span><span>Category</span><span>Location</span><span>Status</span><span>Actions</span></div>
+        <div id="listingRows"></div>
+      </div>
+      <div class="empty-state hidden" id="adminEmpty"><i class="fa-solid fa-folder-open"></i><h3>No listings found</h3><p>There are no businesses in this view.</p></div>
+    </section>
+  </main>
+
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+  <script src="js/admin.js"></script>
+</body>
+</html>
