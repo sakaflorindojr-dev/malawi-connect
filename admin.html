@@ -27,7 +27,7 @@
   <main class="admin-main">
     <header class="admin-header">
       <div><p>Admin dashboard</p><h1 id="pageTitle">Business approvals</h1></div>
-      <div class="admin-profile"><span>MC</span><div><b>Admin</b><small>Demo account</small></div></div>
+      <div class="admin-profile"><span id="adminInitials">MC</span><div><b id="adminName">Admin</b><small id="adminEmail"></small></div><button class="admin-logout" id="adminLogoutBtn" type="button">Sign out</button></div>
     </header>
 
     <section class="stats" aria-label="Listing statistics">
@@ -51,6 +51,7 @@
   </main>
 
   <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+  <script src="js/api.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>

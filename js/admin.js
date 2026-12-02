@@ -1,24 +1,15 @@
-const storageKey = "malawi-connect-demo-listings-v1";
-let listings = loadListings();
+let listings = [];
 let currentView = "pending";
 let searchQuery = "";
 
-function loadListings() {
-  try {
-    const saved = localStorage.getItem(storageKey);
-    if (!saved) return [];
-    return JSON.parse(saved).map(item => item.status ? item : { ...item, status: "approved" });
-  } catch (error) {
-    return [];
-  }
-}
-
-function saveListings() {
-  localStorage.setItem(storageKey, JSON.stringify(listings));
-}
-
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character]));
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[character]));
 }
 
 function showToast(message) {
@@ -46,7 +37,9 @@ function renderListings() {
   const query = searchQuery.trim().toLowerCase();
   const visible = listings.filter(item => {
     if (item.status !== currentView) return false;
-    const haystack = [item.name, item.category, item.location, item.description, item.person, item.phone].join(" ").toLowerCase();
+    const haystack = [item.name, item.category, item.location, item.description, item.person, item.phone]
+      .join(" ")
+      .toLowerCase();
     return !query || haystack.includes(query);
   });
 
@@ -54,7 +47,7 @@ function renderListings() {
   rows.innerHTML = visible.map(item => `
     <article class="listing-row">
       <div class="business-cell">
-        <img src="${escapeHTML(item.image)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=100&auto=format&fit=crop&q=80'">
+        <img src="${escapeHTML(item.image)}" alt="">
         <div><b>${escapeHTML(item.name)}</b><small>${escapeHTML(item.phone || "No phone")}</small></div>
       </div>
       <span>${escapeHTML(item.category)}</span>
@@ -62,10 +55,10 @@ function renderListings() {
       <span class="status ${escapeHTML(item.status)}">${escapeHTML(item.status)}</span>
       <div class="actions">
         ${item.status === "pending" ? `
-          <button class="approve" data-action="approved" data-id="${item.id}" title="Approve"><i class="fa-solid fa-check"></i> Approve</button>
-          <button class="reject" data-action="rejected" data-id="${item.id}" title="Reject"><i class="fa-solid fa-xmark"></i> Reject</button>
+          <button class="approve" data-action="approved" data-id="${escapeHTML(item.id)}" title="Approve"><i class="fa-solid fa-check"></i> Approve</button>
+          <button class="reject" data-action="rejected" data-id="${escapeHTML(item.id)}" title="Reject"><i class="fa-solid fa-xmark"></i> Reject</button>
         ` : `
-          <button data-action="pending" data-id="${item.id}" title="Move to pending"><i class="fa-solid fa-clock"></i> Pending</button>
+          <button data-action="pending" data-id="${escapeHTML(item.id)}" title="Move to pending"><i class="fa-solid fa-clock"></i> Pending</button>
         `}
       </div>
     </article>
@@ -97,20 +90,70 @@ document.getElementById("adminSearch").addEventListener("input", event => {
   renderListings();
 });
 
-document.getElementById("listingRows").addEventListener("click", event => {
+document.getElementById("listingRows").addEventListener("click", async event => {
   const button = event.target.closest("[data-action]");
   if (!button) return;
-  const id = Number(button.dataset.id);
-  const status = button.dataset.action;
-  const item = listings.find(listing => listing.id === id);
-  if (!item) return;
-  item.status = status;
-  if (status === "approved") item.verified = false;
-  saveListings();
-  updateStats();
-  renderListings();
-  showToast(status === "approved" ? `${item.name} approved` : status === "rejected" ? `${item.name} rejected` : `${item.name} moved to pending`);
+
+  button.disabled = true;
+  try {
+    await MalawiConnectApi.request(`/api/admin/listings/${encodeURIComponent(button.dataset.id)}/status`, {
+      method: "PATCH",
+      body: JSON.stringify({ status: button.dataset.action })
+    });
+    const result = await MalawiConnectApi.request("/api/admin/listings");
+    listings = result.listings;
+    updateStats();
+    renderListings();
+    const item = listings.find(listing => String(listing.id) === button.dataset.id);
+    showToast(item ? `${item.name} ${button.dataset.action}` : "Listing status updated.");
+  } catch (error) {
+    button.disabled = false;
+    showToast(error.message);
+  }
 });
 
-updateStats();
-setView("pending");
+document.getElementById("listingRows").addEventListener("error", event => {
+  if (event.target instanceof HTMLImageElement && !event.target.dataset.imageFallback) {
+    event.target.dataset.imageFallback = "true";
+    event.target.src = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=100&auto=format&fit=crop&q=80";
+  }
+}, true);
+
+document.getElementById("adminLogoutBtn").addEventListener("click", async event => {
+  event.currentTarget.disabled = true;
+  try {
+    await MalawiConnectApi.request("/api/auth/logout", { method: "POST" });
+    window.location.replace("/");
+  } catch (error) {
+    event.currentTarget.disabled = false;
+    showToast(error.message);
+  }
+});
+
+async function initializeAdmin() {
+  try {
+    const { user } = await MalawiConnectApi.request("/api/auth/me");
+    if (!user || user.role !== "admin") {
+      window.location.replace("/");
+      return;
+    }
+
+    document.getElementById("adminName").textContent = user.name;
+    document.getElementById("adminEmail").textContent = user.email;
+    document.getElementById("adminInitials").textContent = user.name
+      .split(/\s+/)
+      .slice(0, 2)
+      .map(part => part[0])
+      .join("")
+      .toUpperCase();
+
+    const result = await MalawiConnectApi.request("/api/admin/listings");
+    listings = result.listings;
+    updateStats();
+    setView(currentView);
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
+initializeAdmin();

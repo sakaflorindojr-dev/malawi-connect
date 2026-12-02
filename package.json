@@ -1,0 +1,24 @@
+{
+  "name": "malawi-connect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Malawi Connect marketplace frontend and API",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "db:setup": "node scripts/setup-database.js",
+    "admin:create": "node scripts/create-admin.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "mysql2": "^3.26.0"
+  }
+}
